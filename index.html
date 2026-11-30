@@ -181,6 +181,44 @@ select:focus{
 }
 
 
+
+/* =========================================================
+   COMPACT HALF-HOUR DURATION SELECTORS
+   ========================================================= */
+.duration-picker{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  margin:12px 0 4px;
+}
+.duration-picker label{
+  margin:0;
+  font-size:15px;
+  color:#334155;
+}
+.duration-picker select{
+  width:100%;
+  min-height:48px;
+  border:1px solid #bfdbfe;
+  border-radius:12px;
+  background:#f8fbff;
+  color:#1e3a5f;
+  font-size:16px;
+  font-weight:600;
+  padding:11px 42px 11px 13px;
+  cursor:pointer;
+}
+.duration-picker select:focus{
+  border-color:#1976d2;
+  box-shadow:0 0 0 3px rgba(25,118,210,.12);
+}
+.duration-hint{
+  color:#64748b;
+  font-size:12px;
+  line-height:1.4;
+  margin:0;
+}
+
 /* =========================================================
    GRID
    ========================================================= */
@@ -2555,34 +2593,14 @@ dualPurpose()
     greenImage("non screen.png", "Non-screen recreational activities") +
     `<p>How much time do you spend each day doing fun activities without using a screen, such as playing outside, playing in a park or field, doing yoga, meditation, exercise, or spending time in nature? / आप रोज़ बिना स्क्रीन का उपयोग किए मनोरंजन के लिए कितने समय तक गतिविधियाँ करता है? जैसे बाहर खेलना, पार्क या मैदान में खेलना, योग करना, ध्यान लगाना, व्यायाम करना या प्रकृति के बीच समय बिताना?</p>
      <div class="grid">
-       <div class="box"><h3>On school days / स्कूल के दिनों में</h3>
-         ${A([
-           ["0 hours","0 घंटे"],
-           ["0.5 hours","30 मिनट"],
-           ["1 hour","1 घंटा"],
-           ["1.5 hours","1 घंटा 30 मिनट"],
-           ["2 hours","2 घंटे"],
-           ["2.5 hours","2 घंटे 30 मिनट"],
-           ["3 hours","3 घंटे"],
-           ["3.5 hours","3 घंटे 30 मिनट"],
-           ["4 hours","4 घंटे"],
-           ["More than 4 hours","4 घंटे से अधिक"]
-         ].map(([en,hi])=>({name:"green_time_school_day",value:en,label:en+" / "+hi,required:true})))}
-       </div>
-       <div class="box"><h3>On holidays / छुट्टी के दिनों में</h3>
-         ${A([
-           ["0 hours","0 घंटे"],
-           ["0.5 hours","30 मिनट"],
-           ["1 hour","1 घंटा"],
-           ["1.5 hours","1 घंटा 30 मिनट"],
-           ["2 hours","2 घंटे"],
-           ["2.5 hours","2 घंटे 30 मिनट"],
-           ["3 hours","3 घंटे"],
-           ["3.5 hours","3 घंटे 30 मिनट"],
-           ["4 hours","4 घंटे"],
-           ["More than 4 hours","4 घंटे से अधिक"]
-         ].map(([en,hi])=>({name:"green_time_holiday",value:en,label:en+" / "+hi,required:true})))}
-       </div>
+       <div class="box">
+          <h3>On school days / स्कूल के दिनों में</h3>
+          ${opts("green_time_school_day")}
+        </div>
+       <div class="box">
+          <h3>On holidays / छुट्टी के दिनों में</h3>
+          ${opts("green_time_holiday")}
+        </div>
      </div>`
 },
 
@@ -2595,20 +2613,25 @@ dualPurpose()
   html:
     greenImage("non screen.png", "Physical activity") +
     `<p>How much physical activity do you do after school or in the evening? For example, walking, dancing, exercising, cycling, or playing outdoor games. / आप स्कूल के बाद या शाम को कितनी शारीरिक गतिविधियाँ करता है? जैसे पैदल चलना, नाचना, व्यायाम करना, साइकिल चलाना या बाहर खेलना?</p>` +
-    A([
-      {name:"physical_activity",value:"0 hours",label:"0 hours / 0 घंटे",required:true},
-      {name:"physical_activity",value:"Less than 30 minutes",label:"Less than 30 minutes / 30 मिनट से कम",required:true},
-      {name:"physical_activity",value:"30 minutes",label:"30 minutes / 30 मिनट",required:true},
-      {name:"physical_activity",value:"1 hour",label:"1 hour / 1 घंटा",required:true},
-      {name:"physical_activity",value:"1.5 hours",label:"1.5 hours / 1 घंटा 30 मिनट",required:true},
-      {name:"physical_activity",value:"2 hours",label:"2 hours / 2 घंटे",required:true},
-      {name:"physical_activity",value:"2.5 hours",label:"2.5 hours / 2 घंटे 30 मिनट",required:true},
-      {name:"physical_activity",value:"3 hours",label:"3 hours / 3 घंटे",required:true},
-      {name:"physical_activity",value:"3.5 hours",label:"3.5 hours / 3 घंटे 30 मिनट",required:true},
-      {name:"physical_activity",value:"4 hours",label:"4 hours / 4 घंटे",required:true},
-      {name:"physical_activity",value:"More than 4 hours",label:"More than 4 hours / 4 घंटे से अधिक",required:true},
-      {name:"physical_activity",value:"Do not know / Do not want to answer",label:"Do not know / Do not want to answer / पता नहीं / उत्तर नहीं देना चाहते",required:true}
-    ])
+    `<div class="duration-picker">
+      <label for="physical_activity">Select duration / समय चुनें</label>
+      <select id="physical_activity" name="physical_activity" required>
+        <option value="">Choose time / समय चुनें</option>
+        <option value="0 hours">0 hours / 0 घंटे</option>
+        <option value="Less than 30 minutes">Less than 30 minutes / 30 मिनट से कम</option>
+        <option value="30 minutes">30 minutes / 30 मिनट</option>
+        <option value="1 hour">1 hour / 1 घंटा</option>
+        <option value="1.5 hours">1.5 hours / 1 घंटा 30 मिनट</option>
+        <option value="2 hours">2 hours / 2 घंटे</option>
+        <option value="2.5 hours">2.5 hours / 2 घंटे 30 मिनट</option>
+        <option value="3 hours">3 hours / 3 घंटे</option>
+        <option value="3.5 hours">3.5 hours / 3 घंटे 30 मिनट</option>
+        <option value="4 hours">4 hours / 4 घंटे</option>
+        <option value="More than 4 hours">More than 4 hours / 4 घंटे से अधिक</option>
+        <option value="Do not know / Do not want to answer">Do not know / Do not want to answer / पता नहीं / उत्तर नहीं देना चाहते</option>
+      </select>
+      <p class="duration-hint">Choose the closest time. / सबसे नज़दीकी समय चुनें।</p>
+    </div>`
 },
 
 /* =========================================================
@@ -2885,12 +2908,16 @@ const durations = [
   ["More than 4 hours", "4 घंटे से अधिक"]
 ];
 
-return durations.map(([en,hi])=>({
-  name:name,
-  value:en,
-  label:en+" / "+hi,
-  required:true
-}));
+return `
+  <div class="duration-picker">
+    <label for="${name}">Select duration / समय चुनें</label>
+    <select id="${name}" name="${name}" required>
+      <option value="">Choose time / समय चुनें</option>
+      ${durations.map(([en,hi]) => `<option value="${en}">${en} / ${hi}</option>`).join("")}
+    </select>
+    <p class="duration-hint">Options are available in 30-minute steps / विकल्प 30 मिनट के अंतराल पर दिए गए हैं।</p>
+  </div>
+`;
 
 }
 
@@ -2921,7 +2948,7 @@ On school days / स्कूल के दिनों में
 
 </h3>
 
-${A(opts(n1))}
+${opts(n1)}
 
 </div>
 
@@ -2934,7 +2961,7 @@ On holidays / छुट्टी के दिनों में
 
 </h3>
 
-${A(opts(n2))}
+${opts(n2)}
 
 </div>
 
