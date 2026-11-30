@@ -1056,96 +1056,70 @@ image:IMG.rural
 
 /* =========================================================
    3. HIGHEST EDUCATION
+   MOTHER / FATHER / GUARDIAN
    ========================================================= */
-
 {
+  title: "3. Highest Education / अधिकतम शिक्षा",
+  html: `
+    ${largeImage(IMG.education, "Highest education")}
+    <p>Please select the highest level of education completed by each person. You may fill in one, two, or all three blocks. At least one block must be completed.</p>
+    <p>कृपया प्रत्येक व्यक्ति द्वारा पूरी की गई अधिकतम शिक्षा चुनें। आप एक, दो या तीनों खंड भर सकते हैं। कम-से-कम एक खंड भरना अनिवार्य है।</p>
 
-title:
-"3. What is the highest level of education completed by your mother, father, or guardian? / आपकी माता, पिता या अभिभावक ने अधिकतम कितनी पढ़ाई पूरी की है?",
+    <div class="box">
+      <h3>Mother / माता</h3>
+      <label for="education_mother">Highest education completed / अधिकतम पूरी की गई शिक्षा</label>
+      <select id="education_mother" name="education_mother">
+        <option value="">Select / चुनें</option>
+        <option value="No formal education">No formal education / कोई औपचारिक शिक्षा नहीं</option>
+        <option value="Primary">Primary / प्राथमिक</option>
+        <option value="Middle School">Middle School / माध्यमिक (कक्षा 6–8)</option>
+        <option value="High School">High School / हाई स्कूल</option>
+        <option value="Intermediate">Intermediate / इंटरमीडिएट</option>
+        <option value="Graduate">Graduate / स्नातक</option>
+        <option value="Post Graduate">Post Graduate / स्नातकोत्तर</option>
+        <option value="Doctorate">Doctorate / डॉक्टरेट</option>
+        <option value="Other">Other / अन्य</option>
+        <option value="Do not know">I do not know / मुझे नहीं पता</option>
+      </select>
+    </div>
 
-html:
+    <div class="box">
+      <h3>Father / पिता</h3>
+      <label for="education_father">Highest education completed / अधिकतम पूरी की गई शिक्षा</label>
+      <select id="education_father" name="education_father">
+        <option value="">Select / चुनें</option>
+        <option value="No formal education">No formal education / कोई औपचारिक शिक्षा नहीं</option>
+        <option value="Primary">Primary / प्राथमिक</option>
+        <option value="Middle School">Middle School / माध्यमिक (कक्षा 6–8)</option>
+        <option value="High School">High School / हाई स्कूल</option>
+        <option value="Intermediate">Intermediate / इंटरमीडिएट</option>
+        <option value="Graduate">Graduate / स्नातक</option>
+        <option value="Post Graduate">Post Graduate / स्नातकोत्तर</option>
+        <option value="Doctorate">Doctorate / डॉक्टरेट</option>
+        <option value="Other">Other / अन्य</option>
+        <option value="Do not know">I do not know / मुझे नहीं पता</option>
+      </select>
+    </div>
 
-largeImage(
-IMG.education,
-"Highest education"
-)
-
-+
-
-A([
-
-{
-name:"education",
-value:"High School",
-label:"High School / हाई स्कूल",
-required:true
+    <div class="box">
+      <h3>Guardian (if applicable) / अभिभावक (यदि लागू हो)</h3>
+      <label for="education_guardian">Highest education completed / अधिकतम पूरी की गई शिक्षा</label>
+      <select id="education_guardian" name="education_guardian">
+        <option value="">Select / चुनें</option>
+        <option value="No formal education">No formal education / कोई औपचारिक शिक्षा नहीं</option>
+        <option value="Primary">Primary / प्राथमिक</option>
+        <option value="Middle School">Middle School / माध्यमिक (कक्षा 6–8)</option>
+        <option value="High School">High School / हाई स्कूल</option>
+        <option value="Intermediate">Intermediate / इंटरमीडिएट</option>
+        <option value="Graduate">Graduate / स्नातक</option>
+        <option value="Post Graduate">Post Graduate / स्नातकोत्तर</option>
+        <option value="Doctorate">Doctorate / डॉक्टरेट</option>
+        <option value="Other">Other / अन्य</option>
+        <option value="Do not know">I do not know / मुझे नहीं पता</option>
+      </select>
+    </div>
+  `
 },
-
-{
-name:"education",
-value:"Intermediate",
-label:"Intermediate / इंटरमीडिएट",
-required:true
-},
-
-{
-name:"education",
-value:"Graduate",
-label:"Graduate / स्नातक",
-required:true
-},
-
-{
-name:"education",
-value:"Post Graduate",
-label:"Post Graduate / स्नातकोत्तर",
-required:true
-},
-
-{
-name:"education",
-value:"Doctorate",
-label:"Doctorate / डॉक्टरेट",
-required:true
-},
-
-{
-name:"education",
-value:"Other",
-label:"Other / अन्य",
-required:true
-},
-
-{
-name:"education",
-value:"Do not know",
-label:"I do not know / मुझे नहीं पता",
-required:true
-}
-
-])
-
-+
-
-`
-
-<div class="other-box">
-
-<label>
-If Other, please specify / यदि अन्य, तो कृपया लिखें
-</label>
-
-<input
-name="education_other"
-type="text"
-placeholder="Please specify / कृपया लिखें">
-
-</div>
-
-`
-
-},
-
 
 /* =========================================================
    4. FAMILY STRUCTURE
@@ -1194,7 +1168,7 @@ image:IMG.singleParent
    ========================================================= */
 
 {
-  title: "5. Number of brothers and sisters / भाई-बहनों की संख्या",
+  title: "5. How many brothers and sisters do you have (except you)? / आपके अलावा आपके कितने भाई-बहन हैं?",
 
   html:
     image(IMG.children, "Number of children") +
@@ -2525,58 +2499,43 @@ dualPurpose()
 
 
 /* =========================================================
-   GREEN TIME MEASUREMENT 1
-   SES ENROLMENT
+   GREEN TIME MEASUREMENTS 1, 2 AND 3
+   SUPERHUMANE EVOLUTIONARY SCHEME (SES) ENROLMENT + CONDITIONAL FOLLOW-UP
    ========================================================= */
 {
-  title: "Green Time Measurement 1 / ग्रीन टाइम मापन 1",
+  title: "Green Time Measurements 1, 2 and 3 / ग्रीन टाइम मापन 1, 2 और 3",
   html:
     greenImage("SES.png", "Superhumane Evolutionary Scheme") +
-    `<p>Is you enrolled in the Superhumane Evolutionary Scheme (SES)? / क्या आप सुपरह्यूमन इवोल्यूशनरी स्कीम (SES) में नामांकित है?</p>` +
+    `<p><strong>1. Are you enrolled in the Superhumane Evolutionary Scheme (SES)?</strong><br>क्या आप सुपरह्यूमन इवोल्यूशनरी स्कीम (SES) में नामांकित हैं?</p>` +
     A([
       {name:"ses_enrolled", value:"Yes", label:"Yes / हाँ", required:true},
       {name:"ses_enrolled", value:"No", label:"No / नहीं", required:true}
-    ])
-},
+    ]) +
+    `<div id="sesFollowUp" style="display:none;">
+      <hr style="border:0;border-top:1px solid #d7e7f7;margin:24px 0;">
+      <p><strong>2. When did you enroll in the Superhumane Evolutionary Scheme (SES)?</strong><br>आप सुपरह्यूमन इवोल्यूशनरी स्कीम (SES) में कब नामांकित हुए?</p>
+      <label>Date of enrolment / नामांकन की तारीख</label>
+      <input type="date" name="ses_enrollment_date">
 
-/* =========================================================
-   GREEN TIME MEASUREMENT 2
-   SES ENROLMENT DATE
-   ========================================================= */
-{
-  title: "Green Time Measurement 2 / ग्रीन टाइम मापन 2",
-  html:
-    greenImage("SES.png", "Superhumane Evolutionary Scheme") +
-    `<p>When did you enroll in the Superhumane Evolutionary Scheme (SES)? [Mention date] / आप सुपरह्यूमन इवोल्यूशनरी स्कीम (SES) में कब नामांकित हुआ? [तारीख लिखें]</p>
-     <label>Date of enrolment / नामांकन की तारीख</label>
-     <input type="date" name="ses_enrollment_date">`
-},
-
-/* =========================================================
-   GREEN TIME MEASUREMENT 3
-   SES DAILY FREQUENCY
-   ========================================================= */
-{
-  title: "Green Time Measurement 3 / ग्रीन टाइम मापन 3",
-  html:
-    greenImage("SES.png", "Superhumane Evolutionary Scheme") +
-    `<p>How often do you participate in SES during the day? / आप दिन में कितनी बार SES में भाग लेता है?</p>` +
-    A([
-      {name:"ses_daily_frequency", value:"One time in a day", label:"One time in a day / दिन में एक बार", required:true},
-      {name:"ses_daily_frequency", value:"Two times in a day", label:"Two times in a day / दिन में दो बार", required:true},
-      {name:"ses_daily_frequency", value:"All Shifts", label:"All Shifts / सभी पालियाँ", required:true}
-    ])
+      <hr style="border:0;border-top:1px solid #d7e7f7;margin:24px 0;">
+      <p><strong>3. How often do you participate in the Superhumane Evolutionary Scheme (SES) during the day?</strong><br>आप दिन में कितनी बार सुपरह्यूमन इवोल्यूशनरी स्कीम (SES) में भाग लेते हैं?</p>` +
+      A([
+        {name:"ses_daily_frequency", value:"One time in a day", label:"One time in a day / दिन में एक बार"},
+        {name:"ses_daily_frequency", value:"Two times in a day", label:"Two times in a day / दिन में दो बार"},
+        {name:"ses_daily_frequency", value:"All Shifts", label:"All Shifts / सभी पालियाँ"}
+      ]) +
+    `</div>`
 },
 
 /* =========================================================
    GREEN TIME MEASUREMENT 4
-   SES WEEKLY FREQUENCY
+   SUPERHUMANE EVOLUTIONARY SCHEME (SES) WEEKLY FREQUENCY
    ========================================================= */
 {
   title: "Green Time Measurement 4 / ग्रीन टाइम मापन 4",
   html:
     greenImage("SES.png", "Superhumane Evolutionary Scheme") +
-    `<p>How often do you participate in SES during the week? / आप सप्ताह में कितनी बार SES में भाग लेता है?</p>` +
+    `<p>How often do you participate in the Superhumane Evolutionary Scheme (SES) during the week? / आप सप्ताह में कितनी बार सुपरह्यूमन इवोल्यूशनरी स्कीम (SES) में भाग लेते हैं?</p>` +
     A([
       {name:"ses_weekly_frequency", value:"Never", label:"Never / कभी नहीं", required:true},
       {name:"ses_weekly_frequency", value:"Rarely [1-2 times in a week]", label:"Rarely [1–2 times in a week] / कभी-कभार [सप्ताह में 1–2 बार]", required:true},
@@ -2654,13 +2613,13 @@ dualPurpose()
 
 /* =========================================================
    GREEN TIME MEASUREMENT 7
-   SES ACTIVITIES
+   SUPERHUMANE EVOLUTIONARY SCHEME (SES) ACTIVITIES
    ========================================================= */
 {
   title: "Green Time Measurement 7 / ग्रीन टाइम मापन 7",
   html:
     greenImage("SES.png", "Superhumane Evolutionary Scheme") +
-    `<p>What activities do you take part in at Superhumane Evolutionary Scheme (SES)? (You can select more than one option.)/ आप Superhumane Evolutionary Scheme (SES) के अंतर्गत कौन-कौन सी गतिविधियों में भाग लेता है? [आप एक से अधिक विकल्प चुन सकते हैं]</p>` +
+    `<p>What activities do you take part in at the Superhumane Evolutionary Scheme (SES)? (You can select more than one option.)/ आप सुपरह्यूमन इवोल्यूशनरी स्कीम (SES) के अंतर्गत कौन-कौन सी गतिविधियों में भाग लेते हैं? [आप एक से अधिक विकल्प चुन सकते हैं]</p>` +
     A([
       {type:"checkbox",name:"ses_activities",value:"Children Recreational Activities like chess carom etc.",label:"Children Recreational Activities like chess, carom, etc. / बच्चों की मनोरंजक गतिविधियाँ, जैसे शतरंज, कैरम आदि।"},
       {type:"checkbox",name:"ses_activities",value:"Agricultural cum precision farming",label:"Agricultural cum precision farming / कृषि एवं प्रिसीजन फार्मिंग"},
@@ -2700,7 +2659,7 @@ dualPurpose()
 {
   title: "Green Time Measurement 9 / ग्रीन टाइम मापन 9",
   html:
-    greenImage("Transport.png", "Modes of school transportation") +
+    greenImage("school travel.png", "Modes of school transportation") +
     `<p>How do you usually travel to and from school? / आप आमतौर पर स्कूल कैसे जाता और स्कूल से वापस कैसे आता है?</p>` +
     A([
       {name:"school_transport",value:"I walk all the way to school",label:"I walk all the way to school / मेरा बच्चा पूरे रास्ते पैदल स्कूल जाता/जाती है",required:true},
@@ -2722,7 +2681,7 @@ dualPurpose()
 {
   title: "Green Time Measurement 10 / ग्रीन टाइम मापन 10",
   html:
-    greenImage("sportsRoom.png", "School sports room and physical education activities") +
+    greenImage("games class.png", "School sports room and physical education activities") +
     `<p>How many times do you attend physical education (PE)/games class at school each week? / आप स्कूल में हर सप्ताह शारीरिक शिक्षा (PE)/खेल की कक्षा में कितनी बार भाग लेता है?</p>` +
     A([
       {name:"pe_frequency",value:"Once",label:"Once / एक बार",required:true},
@@ -2741,7 +2700,7 @@ dualPurpose()
 {
   title: "Green Time Measurement 11 / ग्रीन टाइम मापन 11",
   html:
-    greenImage("outsideGames.png", "Organized sports and recreational activities outside school") +
+    greenImage("outside sports.png", "Organized sports and recreational activities outside school") +
     `<p>Do you take part in any sports, games, or other activities outside school (such as cricket coaching, dance classes, swimming, or music classes)? / क्या आप स्कूल के अलावा किसी खेल या अन्य गतिविधि में भाग लेता है? जैसे क्रिकेट की कोचिंग, डांस क्लास, तैराकी या संगीत की कक्षाएँ?</p>` +
     A([
       {name:"organized_sports_outside_school",value:"No",label:"No / नहीं",required:true},
@@ -3781,6 +3740,33 @@ function setupScreenBreakLogic(){
 }
    
 /* =========================================================
+   SES FOLLOW-UP SHOW / HIDE LOGIC
+   ========================================================= */
+function setupSESLogic(){
+  const followUp = document.getElementById("sesFollowUp");
+  if(!followUp) return;
+
+  const radios = document.querySelectorAll('input[name="ses_enrolled"]');
+
+  function updateSESFollowUp(){
+    const selected = document.querySelector('input[name="ses_enrolled"]:checked');
+    const show = selected && selected.value === "Yes";
+    followUp.style.display = show ? "block" : "none";
+
+    if(!show){
+      const dateInput = followUp.querySelector('input[name="ses_enrollment_date"]');
+      if(dateInput) dateInput.value = "";
+      followUp.querySelectorAll('input[name="ses_daily_frequency"]').forEach(el => {
+        el.checked = false;
+      });
+    }
+  }
+
+  radios.forEach(radio => radio.addEventListener("change", updateSESFollowUp));
+  updateSESFollowUp();
+}
+
+/* =========================================================
    RENDER
    ========================================================= */
 
@@ -3893,6 +3879,7 @@ el.value=data[k];
 
 });
 setupScreenBreakLogic();
+setupSESLogic();
 
 document.getElementById("back")
 .style.visibility=
@@ -3969,6 +3956,20 @@ return false;
 }
 
 
+/* At least one parent/guardian education block must be completed. */
+const educationFields = [
+  document.querySelector('#app [name="education_mother"]'),
+  document.querySelector('#app [name="education_father"]'),
+  document.querySelector('#app [name="education_guardian"]')
+];
+if(educationFields.some(el => el) && !educationFields.some(el => el && el.value.trim())){
+  err.textContent = "Please complete the education details for at least one person (mother, father, or guardian). / कृपया कम-से-कम एक व्यक्ति (माता, पिता या अभिभावक) की शिक्षा का विवरण भरें।";
+  err.style.display = "block";
+  educationFields.find(el => el)?.focus();
+  return false;
+}
+err.textContent = "Please answer the required question before continuing. / कृपया आगे बढ़ने से पहले आवश्यक प्रश्न का उत्तर दें。";
+
 /* Radio groups */
 
 const radios=
@@ -3992,6 +3993,12 @@ radios.map(x=>x.name)
 
 
 for(const name of radioNames){
+
+    // SES follow-up is required only when the participant selected Yes.
+    if(name === "ses_daily_frequency"){
+        const sesAnswer = document.querySelector('input[name="ses_enrolled"]:checked');
+        if(sesAnswer && sesAnswer.value === "No") continue;
+    }
 
     // If the participant selected "No" for screen breaks,
     // do not require an answer for screen_sessions.
