@@ -158,6 +158,7 @@ label{
 
 input[type=text],
 input[type=number],
+input[type=tel],
 input[type=date],
 select,
 textarea{
@@ -736,6 +737,9 @@ const IMG = {
    
    phone:
    "phone.png",
+
+   mobile:
+   "mobile.jpg",
    
    deviceuse:
 "deviceuse.png",
@@ -1053,6 +1057,35 @@ required:true
 /* =========================================================
    2. AREA
    ========================================================= */
+
+
+{
+  title: "2. Parent/Guardian Mobile Number / माता-पिता/अभिभावक का मोबाइल नंबर",
+  html:
+    greenImage(IMG.mobile, "Mobile phone / मोबाइल फोन") +
+    `
+      <p>
+        Please enter your parent’s or guardian’s 10-digit mobile number.
+        <br>
+        कृपया अपने माता-पिता या अभिभावक का 10 अंकों का मोबाइल नंबर दर्ज करें।
+      </p>
+      <label for="mobile_number">Parent/Guardian mobile number / माता-पिता/अभिभावक का मोबाइल नंबर</label>
+      <input
+        id="mobile_number"
+        name="mobile_number"
+        type="tel"
+        inputmode="numeric"
+        autocomplete="tel"
+        maxlength="10"
+        pattern="[6-9][0-9]{9}"
+        placeholder="Enter 10-digit mobile number / 10 अंकों का मोबाइल नंबर लिखें"
+        required>
+      <p class="duration-hint">
+        Enter a valid 10-digit Indian mobile number.
+        / कृपया सही 10 अंकों का भारतीय मोबाइल नंबर दर्ज करें।
+      </p>
+    `
+},
 
 {
 
@@ -3982,6 +4015,15 @@ return false;
 
 }
 
+
+/* Validate the parent/guardian 10-digit Indian mobile number. */
+const mobileInput = document.querySelector('#app input[name="mobile_number"]');
+if (mobileInput && !/^[6-9][0-9]{9}$/.test(mobileInput.value.trim())) {
+  err.textContent = "Please enter a valid 10-digit mobile number. / कृपया सही 10 अंकों का मोबाइल नंबर दर्ज करें।";
+  err.style.display = "block";
+  mobileInput.focus();
+  return false;
+}
 
 /* At least one parent/guardian education block must be completed. */
 const educationFields = [
