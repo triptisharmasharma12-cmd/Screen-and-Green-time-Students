@@ -2570,50 +2570,65 @@ dualPurpose()
 
 
 /* =========================================================
-   GREEN TIME MEASUREMENTS 1, 2 AND 3
-   SUPERHUMANE EVOLUTIONARY SCHEME (SES) ENROLMENT + CONDITIONAL FOLLOW-UP
+   GREEN TIME MEASUREMENTS 1, 2, 3, 4 AND 7
+   SES ENROLMENT + GENERAL ACTIVITY FREQUENCY AND ACTIVITIES
+   All questions are presented together on one page.
    ========================================================= */
 {
-  title: "Green Time Measurements 1, 2 and 3 / ग्रीन टाइम मापन 1, 2 और 3",
+  title: "Green Time: SES Participation and Activities / ग्रीन टाइम: SES में भागीदारी और गतिविधियाँ",
   html:
-    greenImage("SES.png", "Superhumane Evolutionary Scheme") +
-    `<p><strong>1. Are you enrolled in the Superhumane Evolutionary Scheme (SES)?</strong><br>क्या आप सुपरह्यूमन इवोल्यूशनरी स्कीम (SES) में नामांकित हैं?</p>` +
+    greenImage("non screen.png", "Non-screen recreational and physical activities") +
+
+    `<p><strong>1. Are you enrolled in the Superhumane Evolutionary Scheme (SES)?</strong><br>
+    क्या आप सुपरह्यूमन इवोल्यूशनरी स्कीम (SES) में नामांकित हैं?</p>` +
     A([
       {name:"ses_enrolled", value:"Yes", label:"Yes / हाँ", required:true},
       {name:"ses_enrolled", value:"No", label:"No / नहीं", required:true}
     ]) +
-    `<div id="sesFollowUp" style="display:none;">
-      <hr style="border:0;border-top:1px solid #d7e7f7;margin:24px 0;">
-      <p><strong>2. When did you enroll in the Superhumane Evolutionary Scheme (SES)?</strong><br>आप सुपरह्यूमन इवोल्यूशनरी स्कीम (SES) में कब नामांकित हुए?</p>
-      <label>Date of enrolment / नामांकन की तारीख</label>
+
+    `<div id="sesParticipationQuestions" style="display:none;">
+      <label>Date of enrolment in SES / SES में नामांकन की तारीख</label>
       <input type="date" name="ses_enrollment_date">
 
       <hr style="border:0;border-top:1px solid #d7e7f7;margin:24px 0;">
-      <p><strong>3. How often do you participate in the Superhumane Evolutionary Scheme (SES) during the day?</strong><br>आप दिन में कितनी बार सुपरह्यूमन इवोल्यूशनरी स्कीम (SES) में भाग लेते हैं?</p>` +
-      A([
-        {name:"ses_daily_frequency", value:"One time in a day", label:"One time in a day / दिन में एक बार"},
-        {name:"ses_daily_frequency", value:"Two times in a day", label:"Two times in a day / दिन में दो बार"},
-        {name:"ses_daily_frequency", value:"All Shifts", label:"All Shifts / सभी पालियाँ"}
-      ]) +
-    `</div>`
-},
 
-/* =========================================================
-   GREEN TIME MEASUREMENT 4
-   SUPERHUMANE EVOLUTIONARY SCHEME (SES) WEEKLY FREQUENCY
-   ========================================================= */
-{
-  title: "Green Time Measurement 4 / ग्रीन टाइम मापन 4",
-  html:
-    greenImage("SES.png", "Superhumane Evolutionary Scheme") +
-    `<p>How often do you participate in the Superhumane Evolutionary Scheme (SES) during the week? / आप सप्ताह में कितनी बार सुपरह्यूमन इवोल्यूशनरी स्कीम (SES) में भाग लेते हैं?</p>` +
+      <p><strong>2. How many times a day do you usually take part in these activities, either through SES or outside SES?</strong><br>
+      आप आमतौर पर दिन में कितनी बार इन गतिविधियों में भाग लेते हैं, चाहे SES के माध्यम से या उसके बाहर?</p>` +
+    A([
+      {name:"ses_daily_frequency", value:"One time in a day", label:"One time in a day / दिन में एक बार"},
+      {name:"ses_daily_frequency", value:"Two times in a day", label:"Two times in a day / दिन में दो बार"},
+      {name:"ses_daily_frequency", value:"Three or more times in a day", label:"Three or more times in a day / दिन में तीन या अधिक बार"},
+      {name:"ses_daily_frequency", value:"Not every day", label:"Not every day / प्रतिदिन नहीं"}
+    ]) +
+
+    `<hr style="border:0;border-top:1px solid #d7e7f7;margin:24px 0;">
+
+    <p><strong>3. How often do you take part in these activities during the week, either through SES or outside SES?</strong><br>
+    आप सप्ताह में कितनी बार इन गतिविधियों में भाग लेते हैं, चाहे SES के माध्यम से या उसके बाहर?</p>` +
     A([
       {name:"ses_weekly_frequency", value:"Never", label:"Never / कभी नहीं", required:true},
       {name:"ses_weekly_frequency", value:"Rarely [1-2 times in a week]", label:"Rarely [1–2 times in a week] / कभी-कभार [सप्ताह में 1–2 बार]", required:true},
       {name:"ses_weekly_frequency", value:"Sometimes [3-4 times in a week]", label:"Sometimes [3–4 times in a week] / कभी-कभी [सप्ताह में 3–4 बार]", required:true},
       {name:"ses_weekly_frequency", value:"Often [5-6 times in a week]", label:"Often [5–6 times in a week] / अक्सर [सप्ताह में 5–6 बार]", required:true},
       {name:"ses_weekly_frequency", value:"Daily", label:"Daily / प्रतिदिन", required:true}
-    ])
+    ]) +
+
+    `<hr style="border:0;border-top:1px solid #d7e7f7;margin:24px 0;">
+
+    <p><strong>4. Which of the following activities do you take part in, either through SES or in your daily life? You may select more than one option.</strong><br>
+    आप SES के माध्यम से या अपनी रोज़मर्रा की ज़िंदगी में निम्नलिखित में से किन गतिविधियों में भाग लेते हैं? आप एक से अधिक विकल्प चुन सकते हैं।</p>` +
+    A([
+      {type:"checkbox",name:"ses_activities",value:"Recreational indoor games (chess, carrom, etc.)",label:"Recreational indoor games (chess, carrom, etc.) / मनोरंजक इनडोर खेल (शतरंज, कैरम आदि)"},
+      {type:"checkbox",name:"ses_activities",value:"Gardening, farming or other nature-based activities",label:"Gardening, farming or other nature-based activities / बागवानी, खेती या प्रकृति से जुड़ी अन्य गतिविधियाँ"},
+      {type:"checkbox",name:"ses_activities",value:"Dance",label:"Dance / नृत्य"},
+      {type:"checkbox",name:"ses_activities",value:"Gymnastics or exercise",label:"Gymnastics or exercise / जिम्नास्टिक या व्यायाम"},
+      {type:"checkbox",name:"ses_activities",value:"Outdoor games or sports",label:"Outdoor games or sports / बाहर खेले जाने वाले खेल"},
+      {type:"checkbox",name:"ses_activities",value:"Yoga or meditation",label:"Yoga or meditation / योग या ध्यान"},
+      {type:"checkbox",name:"ses_activities",value:"Other",label:"Other / अन्य"}
+    ]) +
+    `<label>Please specify if other / यदि अन्य, तो कृपया बताएं</label>
+     <input type="text" name="ses_activities_other" placeholder="Please specify / कृपया बताएं">
+    </div>`
 },
 
 /* =========================================================
@@ -2665,26 +2680,6 @@ dualPurpose()
       </select>
       <p class="duration-hint">Choose the closest time. / सबसे नज़दीकी समय चुनें।</p>
     </div>`
-},
-
-/* =========================================================
-   GREEN TIME MEASUREMENT 7
-   SUPERHUMANE EVOLUTIONARY SCHEME (SES) ACTIVITIES
-   ========================================================= */
-{
-  title: "Green Time Measurement 7 / ग्रीन टाइम मापन 7",
-  html:
-    greenImage("SES.png", "Superhumane Evolutionary Scheme") +
-    `<p>What activities do you take part in at the Superhumane Evolutionary Scheme (SES)? (You can select more than one option.)/ आप सुपरह्यूमन इवोल्यूशनरी स्कीम (SES) के अंतर्गत कौन-कौन सी गतिविधियों में भाग लेते हैं? [आप एक से अधिक विकल्प चुन सकते हैं]</p>` +
-    A([
-      {type:"checkbox",name:"ses_activities",value:"Children Recreational Activities like chess carom etc.",label:"Children Recreational Activities like chess, carom, etc. / बच्चों की मनोरंजक गतिविधियाँ, जैसे शतरंज, कैरम आदि।"},
-      {type:"checkbox",name:"ses_activities",value:"Agricultural cum precision farming",label:"Agricultural cum precision farming / कृषि एवं प्रिसीजन फार्मिंग"},
-      {type:"checkbox",name:"ses_activities",value:"Dance",label:"Dance / नृत्य"},
-      {type:"checkbox",name:"ses_activities",value:"Gymnastics",label:"Gymnastics / जिम्नास्टिक"},
-      {type:"checkbox",name:"ses_activities",value:"Other",label:"Other / अन्य"}
-    ]) +
-    `<label>Please specify if other / यदि अन्य, तो कृपया बताएं</label>
-     <input type="text" name="ses_activities_other" placeholder="Please specify / कृपया बताएं">`
 },
 
 /* =========================================================
@@ -3800,30 +3795,35 @@ function setupScreenBreakLogic(){
 }
    
 /* =========================================================
-   SES FOLLOW-UP SHOW / HIDE LOGIC
+   SES PARTICIPATION QUESTIONS SHOW / HIDE LOGIC
+   If Yes: show date and all participation questions.
+   If No: hide and clear all SES follow-up answers.
    ========================================================= */
 function setupSESLogic(){
-  const followUp = document.getElementById("sesFollowUp");
-  if(!followUp) return;
+  const participationQuestions = document.getElementById("sesParticipationQuestions");
+  if(!participationQuestions) return;
 
   const radios = document.querySelectorAll('input[name="ses_enrolled"]');
 
-  function updateSESFollowUp(){
+  function updateSESQuestions(){
     const selected = document.querySelector('input[name="ses_enrolled"]:checked');
     const show = selected && selected.value === "Yes";
-    followUp.style.display = show ? "block" : "none";
+
+    participationQuestions.style.display = show ? "block" : "none";
 
     if(!show){
-      const dateInput = followUp.querySelector('input[name="ses_enrollment_date"]');
-      if(dateInput) dateInput.value = "";
-      followUp.querySelectorAll('input[name="ses_daily_frequency"]').forEach(el => {
-        el.checked = false;
+      participationQuestions.querySelectorAll('input, select, textarea').forEach(el => {
+        if(el.type === "checkbox" || el.type === "radio"){
+          el.checked = false;
+        } else {
+          el.value = "";
+        }
       });
     }
   }
 
-  radios.forEach(radio => radio.addEventListener("change", updateSESFollowUp));
-  updateSESFollowUp();
+  radios.forEach(radio => radio.addEventListener("change", updateSESQuestions));
+  updateSESQuestions();
 }
 
 /* =========================================================
