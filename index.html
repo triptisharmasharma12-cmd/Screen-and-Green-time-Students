@@ -3909,6 +3909,11 @@ return;
 }
 
 
+/* Always show navigation once the questionnaire is open.
+   The intro screen may hide it when a saved draft is available;
+   restore it after Resume saved response is selected. */
+document.getElementById("nav").style.display = "flex";
+
 const q=questions[page];
 
 
