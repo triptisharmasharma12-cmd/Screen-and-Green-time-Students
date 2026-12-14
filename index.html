@@ -4110,27 +4110,22 @@ radios.map(x=>x.name)
 
 for(const name of radioNames){
 
-    // SES follow-up is required only when the participant selected Yes.
-    if(name === "ses_daily_frequency"){
-        const sesAnswer = document.querySelector('input[name="ses_enrolled"]:checked');
-        if(sesAnswer && sesAnswer.value === "No") continue;
-    }
+    const group = radios.filter(el => el.name === name);
+
+    // Radio groups inside a hidden conditional section are not applicable.
+    // In particular, selecting "No" for SES hides the follow-up questions;
+    // none of those hidden questions should block the Next button.
+    const hiddenConditionalGroup = group.length > 0 && group.every(el => {
+        const sesSection = el.closest("#sesParticipationQuestions");
+        return sesSection && sesSection.style.display === "none";
+    });
+    if(hiddenConditionalGroup) continue;
 
     // If the participant selected "No" for screen breaks,
     // do not require an answer for screen_sessions.
     if(name === "screen_sessions"){
-
-        const screenBreakAnswer =
-        document.querySelector(
-            'input[name="screen_breaks"]:checked'
-        );
-
-        if(
-            screenBreakAnswer &&
-            screenBreakAnswer.value === "No"
-        ){
-            continue;
-        }
+        const screenBreakAnswer = document.querySelector('input[name="screen_breaks"]:checked');
+        if(screenBreakAnswer && screenBreakAnswer.value === "No") continue;
     }
 
     const checked =
@@ -4356,8 +4351,10 @@ year
 time;
 
 
-data.submittedAt=
-timestamp;
+data.submittedAt = timestamp;
+// Keep a second conventional key as well, so Apps Script versions that
+// expect "timestamp" instead of "submittedAt" can also populate the column.
+data.timestamp = timestamp;
 saveLocalDraft();
 
 
