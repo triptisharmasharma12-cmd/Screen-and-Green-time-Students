@@ -632,6 +632,7 @@ button{
 
 </div>
 
+<p id="localSaveStatus" style="font-size:12px;color:#48634f;text-align:right;margin:0 0 14px;">Answers are saved automatically on this device / आपके उत्तर इस डिवाइस में अपने-आप सुरक्षित होते हैं।</p>
 
 <div id="app"></div>
 
@@ -1065,11 +1066,11 @@ required:true
     greenImage(IMG.mobile, "Mobile phone / मोबाइल फोन") +
     `
       <p>
-        Please enter your parent’s or guardian’s 10-digit mobile number.
+        You may enter your parent’s or guardian’s 10-digit mobile number. This question is optional.
         <br>
-        कृपया अपने माता-पिता या अभिभावक का 10 अंकों का मोबाइल नंबर दर्ज करें।
+        आप अपने माता-पिता या अभिभावक का 10 अंकों का मोबाइल नंबर दर्ज कर सकते हैं। यह प्रश्न अनिवार्य नहीं है।
       </p>
-      <label for="mobile_number">Parent/Guardian mobile number / माता-पिता/अभिभावक का मोबाइल नंबर</label>
+      <label for="mobile_number">Parent/Guardian mobile number (Optional) / माता-पिता/अभिभावक का मोबाइल नंबर (वैकल्पिक)</label>
       <input
         id="mobile_number"
         name="mobile_number"
@@ -1078,11 +1079,10 @@ required:true
         autocomplete="tel"
         maxlength="10"
         pattern="[6-9][0-9]{9}"
-        placeholder="Enter 10-digit mobile number / 10 अंकों का मोबाइल नंबर लिखें"
-        required>
+        placeholder="Optional: Enter 10-digit number / वैकल्पिक: 10 अंकों का नंबर लिखें">
       <p class="duration-hint">
-        Enter a valid 10-digit Indian mobile number.
-        / कृपया सही 10 अंकों का भारतीय मोबाइल नंबर दर्ज करें।
+        If you enter a number, it must be a valid 10-digit Indian mobile number.
+        / यदि आप नंबर दर्ज करते हैं, तो वह सही 10 अंकों का भारतीय मोबाइल नंबर होना चाहिए।
       </p>
     `
 },
@@ -3443,6 +3443,59 @@ placeholder=
 let page=-1;
 
 const data={};
+const DRAFT_KEY = "screen_green_questionnaire_draft_v1";
+let savedDraftAvailable = false;
+let savedDraftPage = 0;
+
+/* Restore an unfinished or previously submitted local backup. */
+function loadLocalDraft(){
+  try{
+    const raw = localStorage.getItem(DRAFT_KEY);
+    if(!raw) return;
+    const saved = JSON.parse(raw);
+    if(saved && saved.data && typeof saved.data === "object"){
+      Object.assign(data, saved.data);
+      savedDraftPage = Number.isInteger(saved.page)
+        ? Math.min(Math.max(saved.page, 0), questions.length - 1)
+        : 0;
+      savedDraftAvailable = Object.keys(saved.data).length > 0;
+    }
+  }catch(error){
+    console.warn("Could not read the local questionnaire backup.", error);
+  }
+}
+
+/* Save answers and the current question on this device. */
+function saveLocalDraft(){
+  try{
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({
+      data: data,
+      page: Math.max(page, 0),
+      savedAt: new Date().toISOString()
+    }));
+    const status = document.getElementById("localSaveStatus");
+    if(status) status.textContent = "Saved on this device / इस डिवाइस में सुरक्षित";
+  }catch(error){
+    console.warn("Could not save the local questionnaire backup.", error);
+    const status = document.getElementById("localSaveStatus");
+    if(status) status.textContent = "Local backup unavailable. Please keep this page open.";
+  }
+}
+
+function resumeLocalDraft(){
+  page = savedDraftPage;
+  savedDraftAvailable = false;
+  render();
+}
+
+function startFreshResponse(){
+  try{ localStorage.removeItem(DRAFT_KEY); }catch(error){}
+  Object.keys(data).forEach(key => delete data[key]);
+  savedDraftAvailable = false;
+  savedDraftPage = 0;
+  page = 0;
+  render();
+}
 
 
 const introHTML=`
@@ -3679,58 +3732,36 @@ used only for academic research purposes.
    ========================================================= */
 
 function collect(){
+  const fields = [...document.querySelectorAll("#app input[name],#app select[name],#app textarea[name]")];
+  const names = [...new Set(fields.map(el => el.name))];
 
-document.querySelectorAll(
+  names.forEach(name => {
+    const group = fields.filter(el => el.name === name);
+    const first = group[0];
 
-"#app input,#app select,#app textarea"
-
-).forEach(el=>{
-
-
-if(
-
-(el.type==="checkbox" ||
-el.type==="radio")
-
-&&
-
-!el.checked
-
-)
-
-return;
-
-
-if(el.name){
-
-
-if(el.type==="checkbox"){
-
-data[el.name]=
-
-data[el.name]
-
-?
-
-data[el.name]+", "+el.value
-
-:
-
-el.value;
-
+    if(first.type === "checkbox" || first.type === "radio"){
+      const selected = group.filter(el => el.checked).map(el => el.value);
+      if(selected.length) data[name] = selected.join(", ");
+      else delete data[name];
+    }else{
+      data[name] = first.value;
+    }
+  });
 }
 
-else{
-
-data[el.name]=el.value;
-
-}
-
-}
-
+/* Save immediately whenever a participant changes an answer. */
+document.addEventListener("input", event => {
+  if(event.target && event.target.closest && event.target.closest("#app")){
+    collect();
+    saveLocalDraft();
+  }
 });
-
-}
+document.addEventListener("change", event => {
+  if(event.target && event.target.closest && event.target.closest("#app")){
+    collect();
+    saveLocalDraft();
+  }
+});
 
 
 /* =========================================================
@@ -3842,9 +3873,22 @@ if(page===-1){
 document.getElementById("app")
 .innerHTML=introHTML;
 
+if(savedDraftAvailable){
+  const hasSubmissionTimestamp = Boolean(data.submittedAt);
+  document.getElementById("app").insertAdjacentHTML("beforeend", `
+    <div class="box" style="margin-top:20px;">
+      <h3>Saved response found / पहले से सुरक्षित उत्तर मिला</h3>
+      <p>${hasSubmissionTimestamp
+        ? "A previous submission was attempted. Its local backup is still available. Resubmitting may create a duplicate entry if it already reached Google Sheets."
+        : "Your earlier answers are saved on this device. You can continue where you left off."}</p>
+      <button type="button" class="next" onclick="resumeLocalDraft()">Resume saved response / पहले वाला उत्तर जारी रखें</button>
+      <button type="button" class="back" style="margin-top:10px;" onclick="startFreshResponse()">Start a new response / नया उत्तर शुरू करें</button>
+    </div>
+  `);
+}
 
 document.getElementById("nav")
-.style.display="flex";
+.style.display=savedDraftAvailable ? "none" : "flex";
 
 
 document.getElementById("back")
@@ -4120,9 +4164,8 @@ function next(){
 if(page===-1){
 
 page=0;
-
+saveLocalDraft();
 render();
-
 return;
 
 }
@@ -4138,7 +4181,7 @@ collect();
 if(page<questions.length-1){
 
 page++;
-
+saveLocalDraft();
 render();
 
 window.scrollTo(0,0);
@@ -4171,7 +4214,7 @@ collect();
 if(page>0){
 
 page--;
-
+saveLocalDraft();
 render();
 
 window.scrollTo(0,0);
@@ -4181,7 +4224,7 @@ window.scrollTo(0,0);
 else{
 
 page=-1;
-
+saveLocalDraft();
 render();
 
 }
@@ -4195,7 +4238,7 @@ render();
 
 async function submitForm(){
 
-
+collect();
 document.getElementById("nav")
 .style.display="none";
 
@@ -4315,6 +4358,7 @@ time;
 
 data.submittedAt=
 timestamp;
+saveLocalDraft();
 
 
 /* =========================================================
@@ -4349,37 +4393,18 @@ JSON.stringify(data)
 );
 
 
-/* SUCCESS */
-
+/* The no-cors request does not expose the server response, so keep the
+   local backup and avoid claiming that the spreadsheet write was verified. */
 document.getElementById("app")
 .innerHTML=`
-
 <div class="success">
-
-<h1>
-
-Thank you! / धन्यवाद!
-
-</h1>
-
-
-<p>
-
-Your response has been submitted successfully.
-
-</p>
-
-
-<p>
-
-आपकी प्रतिक्रिया सफलतापूर्वक जमा हो गई है।
-
-</p>
-
+  <h1>Thank you! / धन्यवाद!</h1>
+  <p>Your submission request has been sent. The local backup has been kept on this device as a precaution.</p>
+  <p>आपकी प्रतिक्रिया भेजने का अनुरोध किया गया है। सुरक्षा के लिए इसकी प्रति इस डिवाइस में सुरक्षित रखी गई है।</p>
+  <p>Please verify the entry in Google Sheets before clearing this device's backup.</p>
+  <button type="button" class="next" onclick="startFreshResponse()">Start a new response / नया उत्तर शुरू करें</button>
 </div>
-
 `;
-
 
 }
 
@@ -4388,25 +4413,13 @@ catch(e){
 
 document.getElementById("app")
 .innerHTML=`
-
 <div class="success">
-
-<h1>
-
-Submission completed
-
-</h1>
-
-
-<p>
-
-If you see this page, please inform the researcher
-to verify the response in the spreadsheet.
-
-</p>
-
+  <h1>Submission not confirmed / जमा होने की पुष्टि नहीं हुई</h1>
+  <p>Your answers are still saved on this device. Check your internet connection and verify Google Sheets before trying again.</p>
+  <p>आपके उत्तर इस डिवाइस में सुरक्षित हैं। इंटरनेट कनेक्शन जाँचें और दोबारा भेजने से पहले Google Sheets में पुष्टि करें।</p>
+  <button type="button" class="next" onclick="submitForm()">Try submission again / फिर से भेजें</button>
+  <button type="button" class="back" style="margin-top:10px;" onclick="resumeLocalDraft()">Return to saved answers / सुरक्षित उत्तर खोलें</button>
 </div>
-
 `;
 
 }
@@ -4418,6 +4431,7 @@ to verify the response in the spreadsheet.
    START
    ========================================================= */
 
+loadLocalDraft();
 render();
 
 
